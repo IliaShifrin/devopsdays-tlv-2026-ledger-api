@@ -53,3 +53,11 @@ deny contains "security-scan has critical findings" if {
 	some e in ev("security-scan")
 	e.predicate.critical > 0
 }
+
+# (6) PROD: release-approval with required role
+required_role := "Release Manager"
+
+deny contains "no release-approval evidence with required role (required for PROD)" if {
+	input.stage == "PROD"
+	count([a | some a in ev("release-approval"); a.predicate.role == required_role]) == 0
+}
