@@ -28,6 +28,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       image-path: ${{ steps.probe.outputs.image-path }}
+      tree: ${{ steps.probe.outputs.tree }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -56,7 +57,7 @@ jobs:
       APPROVER: ${{ inputs.approver }}
       ROLE: ${{ inputs.role }}
       TICKET: ${{ inputs.ticket }}
-      TREE: ""
+      TREE: ${{ needs.built-before.outputs.tree }}
       JFROG_CLI_SIGNING_KEY: ${{ secrets.JFROG_CLI_SIGNING_KEY }}
     steps:
       - uses: actions/checkout@v5
