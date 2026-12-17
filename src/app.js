@@ -1,4 +1,5 @@
 'use strict';
+// step 2
 const express = require('express');
 
 // In-memory ledger. The lab is about the delivery pipeline, not the business logic.
@@ -29,4 +30,4 @@ function createApp() {
   return app;
 }
 
-module.exports = { createApp };
+module.exports = { createApp }; // step 1: trigger first build
