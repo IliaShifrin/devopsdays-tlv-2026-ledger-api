@@ -29,4 +29,4 @@ function createApp() {
   return app;
 }
 
-module.exports = { createApp };
+module.exports = { createApp }; // step 1: trigger first build
