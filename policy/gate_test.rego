@@ -124,3 +124,45 @@ test_deny_staging_critical_findings if {
 		],
 	}
 }
+
+# --- PROD: allow when release-approval has required role ---
+
+good_release_approval := {
+	"kind": "release-approval",
+	"verified": true,
+	"signer": "test",
+	"predicate": {"role": "Release Manager", "approver": "Rita", "ticket": "CHG0001"},
+}
+
+test_allow_prod if {
+	allow with input as {
+		"stage": "PROD",
+		"expected_tree": "abc123",
+		"evidence": [good_build_identity, good_unit_test, good_security_scan, good_release_approval],
+	}
+}
+
+# --- PROD: deny when no release-approval with required role ---
+
+test_deny_prod_no_approval if {
+	"no release-approval evidence with required role (required for PROD)" in deny with input as {
+		"stage": "PROD",
+		"expected_tree": "abc123",
+		"evidence": [good_build_identity, good_unit_test, good_security_scan],
+	}
+}
+
+# --- PROD: deny when release-approval has wrong role ---
+
+test_deny_prod_wrong_role if {
+	"no release-approval evidence with required role (required for PROD)" in deny with input as {
+		"stage": "PROD",
+		"expected_tree": "abc123",
+		"evidence": [
+			good_build_identity,
+			good_unit_test,
+			good_security_scan,
+			object.union(good_release_approval, {"predicate": {"role": "Developer", "approver": "Dev", "ticket": "CHG0001"}}),
+		],
+	}
+}
